@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controller.KeuanganController">
+
+    <center>
+        <VBox spacing="10" padding="16.0">
+            <children>
+
+                <!-- FORM -->
+                <GridPane hgap="10" vgap="8">
+                    <children>
+                        <Label text="Tanggal:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <DatePicker fx:id="dpTanggal" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Deskripsi:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="tfDeskripsi" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Nominal:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="tfNominal" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Kategori:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbKategori" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </children>
+                </GridPane>
+
+                <!-- TOMBOL -->
+                <HBox spacing="8">
+                    <children>
+                        <Button text="Tambah" onAction="#onTambah"/>
+                        <Button text="Update" onAction="#onUpdate"/>
+                        <Button text="Hapus"  onAction="#onHapus"/>
+                        <Button text="Clear"  onAction="#onClear"/>
+                    </children>
+                </HBox>
+
+                <!-- TABEL -->
+                <TableView fx:id="tableTransaksi" prefHeight="300.0">
+                    <columns>
+                        <TableColumn fx:id="colTanggal"  text="Tanggal"   prefWidth="120"/>
+                        <TableColumn fx:id="colDeskripsi" text="Deskripsi" prefWidth="220"/>
+                        <TableColumn fx:id="colNominal"   text="Nominal"   prefWidth="120"/>
+                        <TableColumn fx:id="colKategori"  text="Kategori"  prefWidth="120"/>
+                    </columns>
+                </TableView>
+
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>
